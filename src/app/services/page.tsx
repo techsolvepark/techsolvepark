@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
+import { AdPlayer } from "@/components/ad-player";
 import { Close } from "@/components/close";
 import { Tick } from "@/components/tick";
 import { services } from "@/lib/site";
@@ -24,31 +26,45 @@ export default function Services() {
         <p className="lead mt-lg">Take one service or all five, from the same team.</p>
         <nav aria-label="Services on this page" className="mt-lg flex flex-wrap gap-sm">
           {services.map((service) => (
-            <a key={service.id} href={`#${service.id}`} className="btn btn-line">{service.name}</a>
+            <a key={service.id} href={`#${service.id}`} className="btn btn-line">
+              {service.name}
+            </a>
           ))}
         </nav>
       </section>
 
       {services.map((service) => (
-        <section key={service.id} id={service.id} className="wrap">
-          <div className="grid gap-xl border-t-2 border-ink service py-xl md:grid-cols-2 md:gap-3xl">
-            <div>
-              <h2>{service.name}</h2>
-              <p className="lead mt-lg">{service.detail}</p>
+        <Fragment key={service.id}>
+          <section id={service.id} className="wrap">
+            <div className="grid gap-xl border-t-2 border-ink service py-xl md:grid-cols-2 md:gap-3xl">
+              <div>
+                <h2>{service.name}</h2>
+                <p className="lead mt-lg">{service.detail}</p>
+              </div>
+              <div>
+                <ul className="checks">
+                  {service.included.map((item) => (
+                    <li key={item}>
+                      <Tick />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-lg">
+                  <strong className="font-medium">A sign you need this:</strong> {service.ask}
+                </p>
+              </div>
             </div>
-            <div>
-              <ul className="checks">
-                {service.included.map((item) => (
-                  <li key={item}>
-                    <Tick />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-lg"><strong className="font-medium">A sign you need this:</strong> {service.ask}</p>
-            </div>
-          </div>
-        </section>
+          </section>
+          {service.id === "marketing" && (
+            <section className="night section-s" aria-label="Video ads we made">
+              <div className="wrap">
+                <h3 className="mb-lg">Ads we made for our own page</h3>
+                <AdPlayer />
+              </div>
+            </section>
+          )}
+        </Fragment>
       ))}
 
       <section className="section-s bg-paper-2">
@@ -68,7 +84,10 @@ export default function Services() {
         </div>
       </section>
 
-      <Close title="Not sure which one it is?" line="Tell us what happened and we will say which service fits, or if you need none of them." />
+      <Close
+        title="Not sure which one it is?"
+        line="Tell us what happened and we will say which service fits, or if you need none of them."
+      />
     </>
   );
 }

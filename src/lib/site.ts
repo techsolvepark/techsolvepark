@@ -1,6 +1,7 @@
 /** Every business detail lives here. Phone numbers: country code first, digits only. */
 export const site = {
   name: "Tech Solve Park",
+  founder: "Zuhair Hassan",
   tagline: "Every tech problem, solved in one place",
   city: "Islamabad",
   country: "Pakistan",

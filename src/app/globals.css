@@ -93,21 +93,37 @@
   .btn:disabled { opacity: 0.55; cursor: not-allowed; }
   .btn-ink { background: var(--color-ink); color: var(--color-paper); }
   .btn-ink:hover { background: var(--color-blue); border-color: var(--color-blue); }
-  .btn-line:hover { background: var(--color-ink); color: var(--color-paper); }
+  .btn-line { box-shadow: inset 0 0 0 var(--color-ink); transition: box-shadow 260ms var(--ease-out), color 120ms var(--ease-out); }
+  .btn-line:hover { box-shadow: inset 0 -56px 0 var(--color-ink); color: var(--color-paper); }
   .btn-paper { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
   .btn-paper:hover { background: var(--color-paper-3); }
 
   /* Header and footer */
   .site-header { position: relative; z-index: 300; border-bottom: 1px solid var(--color-rule); }
   .site-nav { display: flex; align-items: center; gap: 32px; font-weight: 500; }
-  .site-nav a:not(.btn) { padding-block: 12px; }
-  .site-nav a:not(.btn):hover, .site-nav a:not(.btn)[aria-current], .footer-links a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+  .site-nav > a:not(.btn), .drop > a { position: relative; padding-block: 12px; }
+  .site-nav > a:not(.btn)::after, .drop > a::after { content: ""; position: absolute; inset: auto 0 8px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 260ms var(--ease-out); }
+  .site-nav > a:hover::after, .site-nav > a[aria-current]::after, .drop > a:hover::after, .drop > a[aria-current]::after { transform: none; }
+  .drop { position: relative; display: flex; align-items: center; height: 72px; }
+  .drop > button { display: grid; place-items: center; width: 32px; height: 48px; margin-inline-end: -8px; }
+  .drop > button svg { width: 12px; transition: transform 220ms var(--ease-out); }
+  .drop > [aria-expanded="true"] svg { transform: rotate(180deg); }
+  .drop-list { position: absolute; top: 100%; right: -8px; width: 432px; border: 1px solid var(--color-ink); background: var(--color-paper); }
+  .drop-list li + li { border-top: 1px solid var(--color-rule); }
+  .drop-list a { display: block; padding: 12px 24px; transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out); }
+  .drop-list a:hover, .drop-list a:focus-visible { background: var(--color-blue); color: var(--color-paper); }
+  .drop-list a:focus-visible { outline-offset: -6px; outline-color: var(--color-paper); }
+  .drop-list strong { display: block; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
+  .drop-list span { display: block; margin-top: 4px; font-size: var(--text-sm-size); font-weight: 400; line-height: 1.35; text-wrap: balance; }
+  .footer-links a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
   .menu summary { display: flex; align-items: center; min-height: 48px; padding-inline: 16px; border: 1px solid var(--color-ink); font-weight: 500; list-style: none; }
   .menu summary::-webkit-details-marker { display: none; }
   .menu[open] summary { background: var(--color-ink); color: var(--color-paper); }
-  .menu nav { position: absolute; inset-inline: 0; top: 100%; display: grid; padding: 8px var(--gutter) 24px; background: var(--color-paper); border-bottom: 1px solid var(--color-ink); }
-  .menu nav a { padding-block: 16px; border-bottom: 1px solid var(--color-rule); font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
-  .menu nav a:last-child { border-bottom: 0; }
+  .menu nav { position: absolute; inset-inline: 0; top: 100%; display: grid; max-height: calc(100svh - 73px); overflow-y: auto; padding: 8px var(--gutter) 24px; background: var(--color-paper); border-bottom: 1px solid var(--color-ink); }
+  .menu nav ul { padding-block: 8px; border-bottom: 1px solid var(--color-rule); }
+  .menu nav li a { display: flex; align-items: center; min-height: 44px; padding-inline-start: 16px; font-weight: 500; }
+  .menu nav > a { padding-block: 16px; border-bottom: 1px solid var(--color-rule); font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
+  .menu nav > a:last-child { border-bottom: 0; }
   .site-footer { --logo-gap: var(--color-night); --logo-check: var(--color-paper); --focus: var(--color-sky); background: var(--color-night); color: var(--color-paper); padding-block: 48px; }
   .site-footer .wordmark { font-size: clamp(1.5rem, 2.6vw + 0.6rem, 2.75rem); }
   .site-footer p { color: var(--color-night-muted); }
@@ -117,6 +133,7 @@
   /* Hero */
   .hero { position: relative; border-bottom: 2px solid var(--color-ink); isolation: isolate; }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: 64px; min-height: clamp(600px, calc(100svh - 73px), 800px); }
+  .word { display: inline-block; }
   .hero-text { align-self: center; padding-block: 48px; }
   .cursor-line { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; color: var(--color-blue); pointer-events: none; }
 
@@ -145,7 +162,9 @@
 
   /* Register of services */
   .register { border-top: 2px solid var(--color-ink); }
-  .register li { border-bottom: 1px solid var(--color-rule); }
+  .register li { position: relative; border-bottom: 1px solid var(--color-rule); }
+  .register li::after { content: ""; position: absolute; inset: auto 0 -2px; height: 3px; background: var(--color-blue); transform: scaleX(0); transform-origin: left; transition: transform 420ms var(--ease-out); }
+  .register li:hover::after, .register li:focus-within::after { transform: none; }
   .register a { display: grid; grid-template-columns: 5fr 6fr auto; align-items: baseline; gap: 8px 32px; padding-block: 24px; }
   .register h3 { font-size: clamp(1.75rem, 2vw + 0.9rem, 2.75rem); }
   .register p { color: var(--color-ink-2); }
@@ -221,7 +240,8 @@
   .close h2 { font-size: var(--text-display); max-width: 14ch; line-height: 1.04; }
   .close .lead { color: var(--color-paper); }
   .close .btn-line { border-color: var(--color-paper); }
-  .close .btn-line:hover { background: var(--color-paper); color: var(--color-ink); }
+  .close .btn-line { box-shadow: inset 0 0 0 var(--color-paper); }
+  .close .btn-line:hover { box-shadow: inset 0 -56px 0 var(--color-paper); color: var(--color-ink); }
 
   .needed { display: inline-block; padding: 2px 8px; border: 1px dashed var(--color-muted); color: var(--color-muted); font-size: 1rem; }
 
@@ -294,7 +314,7 @@
     .form-foot .btn { width: 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .btn, .pane, .pane .tick, .planner-tabs button, .register h3, .ad-list button, .ad-screen button { transition: none; }
+    .btn, .btn-line, .drop > button svg, .drop-list a, .site-nav a::after, .drop > a::after, .register li::after, .pane, .pane .tick, .planner-tabs button, .register h3, .ad-list button, .ad-screen button { transition: none; }
     .register a:hover h3 { transform: none; }
     .btn:active { transform: none; }
   }
@@ -309,8 +329,32 @@
 @keyframes stand { from { transform: scaleY(0); } }
 @keyframes settle { from { opacity: 0; transform: translateY(10px); } }
 
+@keyframes word { from { transform: translateY(0.55em) rotate(3deg); } }
+@keyframes unroll { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes pop { from { opacity: 0; transform: translateY(40px) scale(0.6); } }
+@keyframes tilt { from { opacity: 0; transform: perspective(1200px) translateY(80px) rotateX(18deg); } }
+@keyframes sink { to { translate: 0 120px; } }
+@keyframes drift { to { translate: 0 64px; } }
+
 @media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  .drop-list { animation: unroll 260ms var(--ease-out); }
+  .drop-list li { animation: settle 280ms var(--ease-out) backwards; }
+  .drop-list li:nth-child(2) { animation-delay: 40ms; }
+  .drop-list li:nth-child(3) { animation-delay: 80ms; }
+  .drop-list li:nth-child(4) { animation-delay: 120ms; }
+  .drop-list li:nth-child(5) { animation-delay: 160ms; }
+  .menu[open] nav { animation: unroll 300ms var(--ease-out); }
+  .word { transform-origin: left bottom; animation: word 700ms var(--ease-out) calc(var(--i) * 55ms) backwards; }
+  .page-top > * { animation: lift 600ms var(--ease-out) backwards; }
+  .page-top > :nth-child(2) { animation-delay: 80ms; }
+  .page-top > :nth-child(3) { animation-delay: 160ms; }
+  .sitemap .sitemap-root::after, .sitemap li::before { transform-origin: top; animation: stand 300ms var(--ease-out) 120ms backwards; }
+  .sitemap ul::before { animation: stretch 400ms var(--ease-out) 120ms backwards; }
   .hero-text > * { animation: lift 600ms var(--ease-out) backwards; }
+  .hero-text > h1 { animation: none; }
   .hero-text > :nth-child(2) { animation-delay: 80ms; }
   .hero-text > :nth-child(3) { animation-delay: 160ms; }
   .hero { overflow: clip; }
@@ -325,9 +369,15 @@
   .sitemap li:nth-child(4) { animation-delay: 210ms; }
 
   @supports (animation-timeline: view()) {
-    main h2, .register li, .ad-list li, .ad-screen, .planner, .steps li, .service li, .facts > *, .night li {
+    main h2, .register li, .ad-list li, .planner, .steps li, .service li, .facts > *, .night li {
       animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 70%;
     }
+    .ad-screen { animation: tilt linear backwards; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+    .steps .numeral { animation: pop linear backwards; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .service .tick { animation: draw linear backwards; animation-timeline: view(); animation-range: entry 60% cover 30%; }
+    .hero { view-timeline: --hero block; }
+    .hero-text { animation: drift linear forwards; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    .tower-side { animation: grow 800ms var(--ease-out) 150ms backwards, sink linear forwards; animation-timeline: auto, --hero; animation-range: normal, exit 0% exit 100%; }
     .steps::before { animation: stretch linear backwards; animation-timeline: view(); animation-range: entry 0% cover 40%; }
     .skyline { view-timeline: --skyline block; }
     .skyline span { animation: stand linear backwards; animation-timeline: --skyline; animation-range: entry 0% entry 90%; }

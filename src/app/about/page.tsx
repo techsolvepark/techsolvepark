@@ -23,7 +23,7 @@ export default function About() {
         <div className="mt-xl grid gap-xl md:grid-cols-[7fr_5fr] md:gap-3xl">
           <div className="grid content-start gap-md">
             <p className="lead">
-              One full stack developer and digital marketer started Tech Solve Park while still a student.
+              {site.founder}, a full stack developer and digital marketer, started Tech Solve Park while still a student.
             </p>
             <p>
               A shop owner should not need one person for the website, another for the logo and a third for the laptop.
@@ -37,7 +37,7 @@ export default function About() {
           <dl className="facts self-start">
             <div>
               <dt>Founder</dt>
-              <dd><Needed what="full name and photo" /></dd>
+              <dd>{site.founder} <Needed what="photo" /></dd>
             </div>
             <div>
               <dt>Based in</dt>

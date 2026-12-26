@@ -1,9 +1,12 @@
+import { Fragment, type CSSProperties } from "react";
 import { AdPlayer } from "@/components/ad-player";
 import { Close } from "@/components/close";
 import { CursorLine } from "@/components/cursor-line";
 import { SitePlanner } from "@/components/site-planner";
 import { Tower } from "@/components/tower";
 import { services } from "@/lib/site";
+
+const headline = "Every tech problem, solved in one place";
 
 const steps = [
   { title: "You tell us the problem", line: "Tick it on this page or message us on WhatsApp." },
@@ -19,7 +22,13 @@ export default function Home() {
         <CursorLine />
         <div className="wrap hero-grid">
           <div className="hero-text">
-            <h1>Every tech problem, solved in one place</h1>
+            <h1>
+              {headline.split(" ").map((word, index) => (
+                <Fragment key={word}>
+                  <span className="word" style={{ "--i": index } as CSSProperties}>{word}</span>{" "}
+                </Fragment>
+              ))}
+            </h1>
             <p className="lead mt-lg">Websites, apps, digital marketing and IT support for small businesses in Pakistan.</p>
             <div className="mt-lg">
               <a href="/services/" className="btn btn-line">See our services</a>
@@ -52,7 +61,7 @@ export default function Home() {
             <h2>Your business in a 20 second video ad</h2>
             <p className="lead">We made these for our own page. We can write, edit and run yours.</p>
           </div>
-          <AdPlayer />
+          <AdPlayer more />
         </div>
       </section>
 

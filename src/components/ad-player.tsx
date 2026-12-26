@@ -8,7 +8,7 @@ import { ads } from "@/lib/ads";
  * The video file is not requested until the section comes into view.
  * With reduced motion or data saver on, nothing plays until the visitor asks.
  */
-export function AdPlayer() {
+export function AdPlayer({ more = false }: { more?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
   const wanted = useRef(false);
@@ -86,9 +86,11 @@ export function AdPlayer() {
             </li>
           ))}
         </ol>
-        <a href="/services/#marketing" className="btn btn-paper mt-lg">
-          See digital marketing
-        </a>
+        {more && (
+          <a href="/services/#marketing" className="btn btn-paper mt-lg">
+            See digital marketing
+          </a>
+        )}
       </div>
       <figure className="ad-screen">
         <video
