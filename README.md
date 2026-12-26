@@ -13,3 +13,4 @@ npm run build    # writes the finished site to out/
 - Anything still missing shows on the site as `[NEEDED: ...]`
 - The contact form opens WhatsApp with the message filled in. It stores nothing.
 - Video ads on the home page: `src/lib/ads.ts`, files in `public/ads` (540 x 960 MP4 and a WebP cover)
+- Founder picture: replace `public/founder.webp` with a real photo (720 x 720) and update its alt text in `src/app/about/page.tsx`

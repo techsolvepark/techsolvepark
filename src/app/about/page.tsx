@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Close } from "@/components/close";
-import { Needed } from "@/components/needed";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -19,11 +18,12 @@ export default function About() {
   return (
     <>
       <section className="wrap page-top">
-        <h1 className="max-w-[17ch]">Started by a student, built in Islamabad</h1>
-        <div className="mt-xl grid gap-xl md:grid-cols-[7fr_5fr] md:gap-3xl">
+        <div className="grid gap-xl md:grid-cols-[7fr_5fr] md:gap-3xl">
           <div className="grid content-start gap-md">
+            <h1 className="mb-md max-w-[12ch]">Started by a student, built in Islamabad</h1>
             <p className="lead">
-              {site.founder}, a full stack developer and digital marketer, started Tech Solve Park while still a student.
+              {site.founder}, a full stack developer and digital marketer, started Tech Solve Park while still a
+              student.
             </p>
             <p>
               A shop owner should not need one person for the website, another for the logo and a third for the laptop.
@@ -31,23 +31,35 @@ export default function About() {
             </p>
             <p>
               We are still learning every day, and we share what we learn on{" "}
-              <a href={site.instagram} rel="me noopener">Instagram</a>.
+              <a href={site.instagram} rel="me noopener">
+                Instagram
+              </a>
+              .
             </p>
           </div>
-          <dl className="facts self-start">
-            <div>
-              <dt>Founder</dt>
-              <dd>{site.founder} <Needed what="photo" /></dd>
-            </div>
-            <div>
-              <dt>Based in</dt>
-              <dd>{site.city}, also serving Rawalpindi and Punjab</dd>
-            </div>
-            <div>
-              <dt>We build with</dt>
-              <dd>React, Next.js and .NET</dd>
-            </div>
-          </dl>
+          <div>
+            <img
+              className="founder"
+              src="/founder.webp"
+              width={720}
+              height={720}
+              alt={`3D cartoon of ${site.founder} holding a laptop`}
+            />
+            <dl className="facts">
+              <div>
+                <dt>Founder</dt>
+                <dd>{site.founder}</dd>
+              </div>
+              <div>
+                <dt>Based in</dt>
+                <dd>{site.city}, also serving Rawalpindi and Punjab</dd>
+              </div>
+              <div>
+                <dt>We build with</dt>
+                <dd>React, Next.js and .NET</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
 

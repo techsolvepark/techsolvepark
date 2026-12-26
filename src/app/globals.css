@@ -218,6 +218,8 @@
   .ad-screen button { min-height: 44px; border: 1px solid var(--color-night-rule); font-weight: 500; transition: background-color 120ms var(--ease-out); }
   .ad-screen button:hover { background: var(--color-night-2); }
 
+  .founder { display: block; width: 100%; height: auto; }
+
   /* Long lists of facts */
   .facts { border-top: 2px solid var(--color-ink); }
   .facts > * { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 4px 32px; padding-block: 24px; border-bottom: 1px solid var(--color-rule); }
