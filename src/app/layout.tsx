@@ -9,7 +9,7 @@ const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500"], variabl
 
 export const metadata: Metadata = {
   title: { default: "Tech Solve Park, Islamabad", template: "%s | Tech Solve Park" },
-  description: "Websites, mobile apps, design and IT support for small businesses in Pakistan.",
+  description: "Websites, mobile apps, digital marketing, design and IT support for small businesses in Pakistan.",
 };
 
 export const viewport: Viewport = { themeColor: "#f3f7fb" };

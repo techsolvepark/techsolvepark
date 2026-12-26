@@ -18,16 +18,16 @@ const promises = [
 export default function About() {
   return (
     <>
-      <section className="wrap pt-2xl pb-3xl">
+      <section className="wrap page-top">
         <h1 className="max-w-[17ch]">Started by a student, built in Islamabad</h1>
-        <div className="mt-2xl grid gap-xl md:grid-cols-[7fr_5fr] md:gap-3xl">
+        <div className="mt-xl grid gap-xl md:grid-cols-[7fr_5fr] md:gap-3xl">
           <div className="grid content-start gap-md">
             <p className="lead">
               One full stack developer and digital marketer started Tech Solve Park while still a student.
             </p>
             <p>
               A shop owner should not need one person for the website, another for the logo and a third for the laptop.
-              So we put websites, apps, design and IT support under one roof.
+              So we put websites, apps, marketing, design and IT support under one roof.
             </p>
             <p>
               We are still learning every day, and we share what we learn on{" "}
@@ -51,10 +51,10 @@ export default function About() {
         </div>
       </section>
 
-      <section className="night section">
+      <section className="night section-s">
         <div className="wrap">
           <h2>What you can hold us to</h2>
-          <ul className="mt-2xl grid gap-x-3xl gap-y-2xl md:grid-cols-2">
+          <ul className="mt-xl grid gap-x-3xl gap-y-xl md:grid-cols-2">
             {promises.map((item) => (
               <li key={item.q} className="border-t border-night-rule pt-lg">
                 <h3>{item.q}</h3>

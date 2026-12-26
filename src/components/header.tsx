@@ -23,13 +23,13 @@ export function Header() {
           <Mark className="h-10 w-10" />
           <Wordmark />
         </a>
-        <nav aria-label="Main" className="site-nav max-md:hidden">
+        <nav aria-label="Main" className="site-nav max-sm:hidden">
           {items}
           <a href="/contact/" className="btn btn-line" aria-current={path === "/contact/" ? "page" : undefined}>
             Contact
           </a>
         </nav>
-        <details key={path} className="menu md:hidden">
+        <details key={path} className="menu sm:hidden">
           <summary>Menu</summary>
           <nav aria-label="Main">
             {items}

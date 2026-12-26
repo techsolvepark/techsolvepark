@@ -19,6 +19,8 @@ export const problems = [
   { id: "slow-website", label: "My website is slow" },
   { id: "online-store", label: "I want to sell online" },
   { id: "not-on-google", label: "I am not on Google" },
+  { id: "social", label: "My page is quiet" },
+  { id: "ads", label: "I need video ads" },
   { id: "app-idea", label: "I have an app idea" },
   { id: "logo", label: "I need a logo" },
   { id: "slow-device", label: "My laptop is slow" },
@@ -52,6 +54,21 @@ export const services = [
       "Changes based on what users do",
     ],
     ask: "You have an app idea and no team to build it.",
+  },
+  {
+    id: "marketing",
+    name: "Digital marketing",
+    line: "Social media, video ads and search, run for you.",
+    detail:
+      "A good page still needs people to see it. We plan the posts, make the videos, run the ads and show you what came back.",
+    included: [
+      "Facebook, Instagram, TikTok and YouTube pages, managed",
+      "Short video ads, scripted and edited",
+      "Paid campaigns on Facebook, Instagram and Google",
+      "Search engine optimisation for your website",
+      "A simple report of what you spent and what it brought",
+    ],
+    ask: "You post every week and only your friends like it.",
   },
   {
     id: "design",

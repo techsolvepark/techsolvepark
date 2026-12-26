@@ -55,7 +55,7 @@ export function SitePlanner() {
           <h3>{plan.name}</h3>
           <p className="mt-sm">{plan.line}</p>
         </div>
-        <div className="sitemap" data-single={plan.id === "offer" || undefined}>
+        <div key={plan.id} className="sitemap" data-single={plan.id === "offer" || undefined}>
           <p className="sitemap-root">{plan.root}</p>
           <ul>
             {plan.pages.map((page) => (

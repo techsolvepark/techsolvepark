@@ -5,7 +5,7 @@ import { services } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "What Tech Solve Park does: websites, mobile apps, design and IT support.",
+  description: "What Tech Solve Park does: websites, mobile apps, digital marketing, design and IT support.",
 };
 
 const questions = [
@@ -19,10 +19,10 @@ const questions = [
 export default function Services() {
   return (
     <>
-      <section className="wrap pt-2xl pb-3xl">
+      <section className="wrap page-top">
         <h1 className="max-w-[16ch]">Pick the part that is broken</h1>
-        <p className="lead mt-lg">Take one service or all four, from the same team.</p>
-        <nav aria-label="Services on this page" className="mt-xl flex flex-wrap gap-sm">
+        <p className="lead mt-lg">Take one service or all five, from the same team.</p>
+        <nav aria-label="Services on this page" className="mt-lg flex flex-wrap gap-sm">
           {services.map((service) => (
             <a key={service.id} href={`#${service.id}`} className="btn btn-line">{service.name}</a>
           ))}
@@ -31,7 +31,7 @@ export default function Services() {
 
       {services.map((service) => (
         <section key={service.id} id={service.id} className="wrap">
-          <div className="grid gap-xl border-t-2 border-ink py-2xl md:grid-cols-[6fr_6fr] md:gap-3xl">
+          <div className="grid gap-xl border-t-2 border-ink service py-xl md:grid-cols-2 md:gap-3xl">
             <div>
               <h2>{service.name}</h2>
               <p className="lead mt-lg">{service.detail}</p>

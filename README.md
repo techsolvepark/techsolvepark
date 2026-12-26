@@ -12,4 +12,4 @@ npm run build    # writes the finished site to out/
 - Pages: `src/app`, parts: `src/components`, colours and styles: `src/app/globals.css`
 - Anything still missing shows on the site as `[NEEDED: ...]`
 - The contact form opens WhatsApp with the message filled in. It stores nothing.
-- Tip images are made from the week 1 posts: `node scripts/tips.mjs "../6 - Week 1 Content"`
+- Video ads on the home page: `src/lib/ads.ts`, files in `public/ads` (540 x 960 MP4 and a WebP cover)

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { problems } from "@/lib/site";
 import { Tick } from "./tick";
 
@@ -23,8 +23,8 @@ export function Tower() {
       <div className="tower-body">
         <fieldset className="tower-windows">
           <legend>Tick your problem</legend>
-          {problems.map((problem) => (
-            <label key={problem.id} className="pane">
+          {problems.map((problem, index) => (
+            <label key={problem.id} className="pane" style={{ "--i": index } as CSSProperties}>
               <input type="checkbox" name="need" value={problem.id} autoComplete="off" />
               <span>{problem.label}</span>
               <Tick />

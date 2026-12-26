@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   return (
-    <section className="wrap pt-2xl pb-[var(--section)]">
+    <section className="wrap page-top">
       <h1 className="max-w-[14ch]">Tell us what is not working</h1>
-      <div className="mt-2xl grid gap-2xl md:grid-cols-[7fr_5fr] md:gap-3xl">
+      <div className="mt-xl grid gap-xl md:grid-cols-[7fr_5fr] md:gap-3xl">
         <ContactForm />
         <dl className="facts contact-facts self-start">
           <div>
