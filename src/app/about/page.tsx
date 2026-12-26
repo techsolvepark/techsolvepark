@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import { Close } from "@/components/close";
+import { Needed } from "@/components/needed";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "About",
+  description: "Who is behind Tech Solve Park in Islamabad and how we work with small businesses.",
+};
+
+const promises = [
+  { q: "One price, told early", a: "The plan we send has the time and the price in it. You decide after reading it." },
+  { q: "Plain words", a: "If we cannot explain a fix in simple language, we have not understood your problem yet." },
+  { q: "Work you can see", a: "You get to look at the work while it is being built, not only at the end." },
+  { q: "Help after launch", a: "Your project does not end on launch day. You can still message us." },
+];
+
+export default function About() {
+  return (
+    <>
+      <section className="wrap pt-2xl pb-3xl">
+        <h1 className="max-w-[17ch]">Started by a student, built in Islamabad</h1>
+        <div className="mt-2xl grid gap-xl md:grid-cols-[7fr_5fr] md:gap-3xl">
+          <div className="grid content-start gap-md">
+            <p className="lead">
+              One full stack developer and digital marketer started Tech Solve Park while still a student.
+            </p>
+            <p>
+              A shop owner should not need one person for the website, another for the logo and a third for the laptop.
+              So we put websites, apps, design and IT support under one roof.
+            </p>
+            <p>
+              We are still learning every day, and we share what we learn on{" "}
+              <a href={site.instagram} rel="me noopener">Instagram</a>.
+            </p>
+          </div>
+          <dl className="facts self-start">
+            <div>
+              <dt>Founder</dt>
+              <dd><Needed what="full name and photo" /></dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>{site.city}, also serving Rawalpindi and Punjab</dd>
+            </div>
+            <div>
+              <dt>We build with</dt>
+              <dd>React, Next.js and .NET</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section className="night section">
+        <div className="wrap">
+          <h2>What you can hold us to</h2>
+          <ul className="mt-2xl grid gap-x-3xl gap-y-2xl md:grid-cols-2">
+            {promises.map((item) => (
+              <li key={item.q} className="border-t border-night-rule pt-lg">
+                <h3>{item.q}</h3>
+                <p className="mt-sm max-w-[44ch] text-night-muted">{item.a}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Close title="Have a problem for us?" line="Small ones count too." />
+    </>
+  );
+}
